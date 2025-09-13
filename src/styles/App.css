@@ -1,0 +1,120 @@
+:root {
+  --primary-blue: #1877f2;
+  --primary-bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --primary-text: #050505;
+  --secondary-text: #65676b;
+  --divider: #ced0d4;
+  --button-bg: #e4e6eb;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--primary-bg);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--card-bg);
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-primary { background-color: var(--primary-blue); color: white; }
+.btn-secondary { background-color: var(--button-bg); color: var(--primary-text); }
+.btn-full-width { width: 100%; padding: 8px; margin-top: 12px; }
+
+/* --- Profile Header --- */
+.profile-header { text-align: center; }
+.cover-photo { width: 100%; height: 250px; object-fit: cover; border-radius: 0 0 8px 8px; }
+.profile-picture-container { margin-top: -90px; }
+.profile-picture { width: 170px; height: 170px; border-radius: 50%; border: 4px solid var(--card-bg); }
+.profile-name { font-size: 32px; font-weight: 700; margin: 8px 0 4px 0; }
+.profile-bio { color: var(--secondary-text); margin-bottom: 16px; padding: 0 16px; }
+.profile-actions { display: flex; justify-content: center; gap: 8px; padding: 0 16px 16px; }
+
+/* --- Tabs --- */
+.tabs-container { display: flex; padding: 0 16px; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+.tab-item { background: none; border: none; color: var(--secondary-text); font-weight: 600; padding: 16px; border-radius: 0; }
+.tab-item.active { color: var(--primary-blue); border-bottom: 3px solid var(--primary-blue); }
+
+/* --- Profile Body Layout --- */
+.profile-body { padding: 16px; background-color: var(--primary-bg); display: flex; flex-direction: column; }
+
+/* --- Create Post Component --- */
+.create-post-header { display: flex; align-items: center; }
+.create-post-input { flex-grow: 1; background-color: var(--primary-bg); border-radius: 20px; padding: 10px 16px; margin-left: 8px; color: var(--secondary-text); cursor: pointer; }
+.create-post-actions { display: flex; justify-content: space-around; border-top: 1px solid var(--divider); margin-top: 12px; padding-top: 8px; }
+.action-item { color: var(--secondary-text); font-weight: 600; padding: 8px; border-radius: 6px; cursor: pointer; flex-grow: 1; text-align: center;}
+.action-item:hover { background-color: var(--button-bg); }
+
+/* --- Post Component --- */
+.post-header { display: flex; align-items: center; margin-bottom: 12px; }
+.post-avatar { width: 40px; height: 40px; border-radius: 50%; margin-right: 12px; }
+.post-author-info { display: flex; flex-direction: column; }
+.post-author-info strong { font-weight: 600; }
+.post-author-info small { color: var(--secondary-text); font-size: 13px; }
+.post-content { margin-bottom: 12px; font-size: 16px; }
+.post-actions { display: flex; justify-content: space-around; border-top: 1px solid var(--divider); padding-top: 4px; margin-top: 12px; }
+.btn-post-action { background: none; border: none; color: var(--secondary-text); font-weight: 600; flex-grow: 1; padding: 8px; border-radius: 6px; }
+.btn-post-action:hover { background-color: var(--primary-bg); }
+
+/* --- Friends Component --- */
+.friends-count { color: var(--secondary-text); margin: -4px 0 12px 0; }
+.friends-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.friend-item { display: flex; flex-direction: column; }
+.friend-avatar { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
+.friend-name { font-size: 13px; font-weight: 600; margin-top: 4px; }
+
+/* --- Photos Component --- */
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.photo-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease-in-out;
+}
+
+.photo-item img:hover {
+  transform: scale(1.05);
+}
+
+@media (min-width: 768px) {
+  .profile-body {
+    flex-direction: row;
+    gap: 16px;
+  }
+  .profile-body-left {
+    width: 40%;
+  }
+  .profile-body-right {
+    width: 60%;
+  }
+}
